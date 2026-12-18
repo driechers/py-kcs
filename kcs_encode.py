@@ -19,9 +19,9 @@ import wave
 
 # A few global parameters related to the encoding
 
-FRAMERATE = 9600       # Hz
-ONES_FREQ = 2400       # Hz (per KCS)
-ZERO_FREQ = 1200       # Hz (per KCS)
+FRAMERATE = 19200       # Hz
+ONES_FREQ = 4800       # Hz (per KCS)
+ZERO_FREQ = 2400       # Hz (per KCS)
 AMPLITUDE = 128        # Amplitude of generated square waves
 CENTER    = 128        # Center point of generated waves
 
@@ -32,8 +32,8 @@ def make_square_wave(freq,framerate):
            bytearray([CENTER+AMPLITUDE//2])*n
 
 # Create the wave patterns that encode 1s and 0s
-one_pulse  = make_square_wave(ONES_FREQ,FRAMERATE)*8
-zero_pulse = make_square_wave(ZERO_FREQ,FRAMERATE)*4
+one_pulse  = make_square_wave(ONES_FREQ,FRAMERATE)*4
+zero_pulse = make_square_wave(ZERO_FREQ,FRAMERATE)*2
 
 # Pause to insert after carriage returns (10 NULL bytes)
 null_pulse = ((zero_pulse * 9) + (one_pulse * 2))*10
